@@ -3,7 +3,8 @@
     "authenticationMethod": "route",
     "routes": [
         {
-            "source": "^/usr-mngr/",
+            "source": "^/odata/v4/usr-mngr/(.*)$",
+            "target": "/odata/v4/usr-mngr/$1",
             "destination": "user-mngr-app-api",
             "csrfProtection": false,
             "authenticationType": "none"

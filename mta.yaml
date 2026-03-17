@@ -7,6 +7,8 @@ modules:
   type: nodejs
   path: gen/srv
   requires:
+  - name: user-mngr-connectivity-service
+  - name: user-mngr-hdi-container
   - name: user-mngr-destination-service
     parameters:
       service-key: user-mngr-destination-service-key
@@ -20,8 +22,8 @@ modules:
   parameters:
     buildpack: nodejs_buildpack
     host: ${appname}
-    memory: 256M
-    disk-quota: 256M
+    memory: 512M
+    disk-quota: 1024M
   build-parameters:
     builder: npm-ci
   properties:
@@ -81,6 +83,11 @@ modules:
     - npm install
     - npm run build:cf
     supported-platforms: []
+- name: user-mngr-db-deployer
+  type: hdb
+  path: gen/db
+  requires:
+  - name: user-mngr-hdi-container
 resources:
 - name: user-mngr_html_repo_host
   type: org.cloudfoundry.managed-service
@@ -123,10 +130,18 @@ resources:
     service: destination
     service-name: user-mngr-destination-service
     service-plan: lite
+- name: user-mngr-connectivity-service
+  type: org.cloudfoundry.existing-service
+  parameters:
+    service-name: On-Prem
+- name: user-mngr-hdi-container
+  type: org.cloudfoundry.existing-service
+  parameters:
+    service-name: user-mngr-hdi
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
-  appname: user-mngr-[your BTP subdomain]
+  appname: user-mngr-d73d4115trial
 build-parameters:
   before-all:
   - builder: custom

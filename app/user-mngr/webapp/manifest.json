@@ -17,7 +17,7 @@
         },
         "dataSources": {
             "mainService": {
-                "uri": "/usr-mngr/",
+                "uri": "/odata/v4/usr-mngr/",
                 "type": "OData",
                 "settings": {
                     "annotations": [
@@ -70,7 +70,7 @@
     "sap.ui5": {
         "flexEnabled": true,
         "dependencies": {
-            "minUI5Version": "1.102.1",
+            "minUI5Version": "1.145.0",
             "libs": {
                 "sap.m": {},
                 "sap.ui.core": {},
@@ -107,6 +107,15 @@
         "resources": {
             "css": []
         },
+        "extends": {
+            "extensions": {
+                "sap.ui.controllerExtensions": {
+                    "sap.fe.templates.ObjectPage.ObjectPageController#usermngr::UserSystemObjectPage": {
+                        "controllerName": "usermngr.ext.controller.UserSystemObjectPageExt"
+                    }
+                }
+            }
+        },
         "routing": {
             "config": {},
             "routes": [
@@ -121,9 +130,19 @@
                     "target": "UserObjectPage"
                 },
                 {
-                    "pattern": "User({key})/authorizations({key2}):?query:",
-                    "name": "AuthorizationObjectPage",
-                    "target": "AuthorizationObjectPage"
+                    "pattern": "User({key})/systems({key2}):?query:",
+                    "name": "UserSystemObjectPage",
+                    "target": "UserSystemObjectPage"
+                },
+                {
+                    "pattern": "User({key})/systems({key2})/authorizations({key3}):?query:",
+                    "name": "SystemAuthorizationObjectPage",
+                    "target": "SystemAuthorizationObjectPage"
+                },
+                {
+                    "pattern": "AuditLog:?query:",
+                    "name": "AuditLogList",
+                    "target": "AuditLogList"
                 }
             ],
             "targets": {
@@ -135,6 +154,13 @@
                         "settings": {
                             "entitySet": "User",
                             "variantManagement": "Page",
+                            "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "showRowCount": true
+                                    }
+                                }
+                            },
                             "navigation": {
                                 "User": {
                                     "detail": {
@@ -155,17 +181,36 @@
                             "editableHeaderContent": false,
                             "entitySet": "User",
                             "navigation": {
+                                "systems": {
+                                    "detail": {
+                                        "route": "UserSystemObjectPage"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "UserSystemObjectPage": {
+                    "type": "Component",
+                    "id": "UserSystemObjectPage",
+                    "name": "sap.fe.templates.ObjectPage",
+                    "options": {
+                        "settings": {
+                            "entitySet": "UserSystem",
+                            "navigation": {
                                 "authorizations": {
                                     "detail": {
-                                        "route": "AuthorizationObjectPage"
+                                        "route": "SystemAuthorizationObjectPage"
                                     }
                                 }
                             },
+                            "editableHeaderContent": false,
                             "controlConfiguration": {
                                 "authorizations/@com.sap.vocabularies.UI.v1.LineItem#Authorizations": {
                                     "tableSettings": {
+                                        "showRowCount": true,
                                         "creationMode": {
-                                            "name": "NewPage"
+                                            "name": "Inline"
                                         }
                                     }
                                 }
@@ -173,15 +218,33 @@
                         }
                     }
                 },
-                "AuthorizationObjectPage": {
+                "SystemAuthorizationObjectPage": {
                     "type": "Component",
-                    "id": "AuthorizationObjectPage",
+                    "id": "SystemAuthorizationObjectPage",
                     "name": "sap.fe.templates.ObjectPage",
                     "options": {
                         "settings": {
-                            "entitySet": "UserAuthorization",
-                            "navigation": {},
+                            "entitySet": "SystemAuthorization",
                             "editableHeaderContent": false
+                        }
+                    }
+                },
+                "AuditLogList": {
+                    "type": "Component",
+                    "id": "AuditLogList",
+                    "name": "sap.fe.templates.ListReport",
+                    "options": {
+                        "settings": {
+                            "entitySet": "AuditLog",
+                            "variantManagement": "Page",
+                            "initialLoad": true,
+                            "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "showRowCount": true
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -194,6 +257,6 @@
     },
     "sap.cloud": {
         "public": true,
-        "service": "user-mngr-[your BTP subdomain]"
+        "service": "user-mngr-d73d4115trial"
     }
 }

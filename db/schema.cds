@@ -1,36 +1,15 @@
 namespace user.mngr.db;
 
-entity User {
-    key userName       : String;
-        btpId          : String;
-        externalId     : String;
-        firstName      : String;
-        lastName       : String;
-        displayName    : String;
-        eMail          : String;
-    key origin         : Association to one IdP;
-        authorizations : Composition of many UserAuthorization
-                             on authorizations.parent = $self;
-        isActive       : Boolean;
-        isVerified     : Boolean;
-};
+using { cuid, managed } from '@sap/cds/common';
 
-entity UserAuthorization {
-    key parent        : Association to one User;
-    key authorization : Association to one Authorization;
-};
-
-@readonly
-@cds.autoexpose
-entity IdP {
-    key originKey : String;
-        name      : String;
-}
-
-@readonly
-@cds.autoexpose
-entity Authorization {
-    key ID          : Integer;
-        name        : String;
-        description : String;
+entity AuditLog : cuid, managed {
+    action          : String(30);
+    status          : String(20);
+    actorEmail      : String(255);
+    targetUserEmail : String(255);
+    targetUserName  : String(120);
+    roleName        : String(255);
+    systemId        : String(100);
+    details         : String(2000);
+    correlationId   : String(100);
 }

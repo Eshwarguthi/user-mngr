@@ -6,27 +6,29 @@
     "license": "UNLICENSED",
     "private": true,
     "dependencies": {
+        "@cap-js/hana": "^1.9.0",
         "@sap-cloud-sdk/http-client": "^2.7.1",
-        "@sap/cds": "^6.7.2",
+        "@sap-cloud-sdk/resilience": "^4.4.0",
+        "@sap/cds": "^8.9.8",
         "@sap/xssec": "^3.2.13",
         "express": "^4",
-        "passport": "^0.6.0",
-        "sqlite3": "^5.0.11"
+        "passport": "^0.6.0"
     },
     "devDependencies": {
+        "@sap/cds-dk": "^8.9.13",
         "@sap/ux-specification": "^1.102.4",
         "rimraf": "^3.0.2"
     },
     "engines": {
-      "node": "^16.15.0",
-      "npm": "^8.5.5"
+        "node": "20.x || 22.x || 24.x",
+        "npm": "10.x || 11.x"
     },
     "scripts": {
         "start": "cds run",
         "watch-user-mngr": "cds watch --open user-mngr/webapp/index.html?sap-ui-xx-viewCache=false",
         "undeploy": "cf undeploy user-mngr --delete-services --delete-service-keys --delete-service-brokers",
         "build": "rimraf resources mta_archives && mbt build --mtar archive",
-        "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+        "deploy": "cf deploy mta_archives/archive.mtar -f --retries 1"
     },
     "eslintConfig": {
         "extends": "eslint:recommended",
@@ -67,13 +69,6 @@
                     }
                 }
             },
-            "db": {
-                "kind": "sqlite",
-                "model": "*",
-                "credentials": {
-                    "database": ":memory:"
-                }
-            },
             "xsuaa-api": {
                 "kind": "rest",
                 "credentials": {
@@ -82,12 +77,14 @@
             },
             "uaa": {
                 "kind": "xsuaa"
+            },
+            "db": {
+                "kind": "hana"
             }
+        },
+        "features": {
+            "fiori_preview": true
         }
-    },
-    "features": {
-        "fiori_preview": false,
-        "in_memory_db": true
     },
     "sapux": [
         "app/user-mngr"
